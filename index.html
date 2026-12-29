@@ -1,0 +1,2277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design World — Explore New Ideas</title>
+  <meta name="description" content="A full-screen Design World landing hero featuring a rotatable 3D glass cuboid with chromatic dispersion refracting a dynamic background headline." />
+  <meta property="og:title" content="Design World — Explore New Ideas" />
+  <meta property="og:description" content="A full-screen Design World landing hero featuring a rotatable 3D glass cuboid with chromatic dispersion refracting a dynamic background headline." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --pad-x: clamp(20px, 6.95vw, 120px);
+      --bg-void: #06040a;
+      --bg-plum-deep: #08050d;
+      --bg-plum: #0b0712;
+      --bg-plum-card: #130d1e;
+      --bg-plum-card-hover: #1a1228;
+      --border-plum: #241a35;
+      --border-plum-card: #2a1f3d;
+      --ink-light: #14101d;
+      --ink-light-sub: #534c61;
+      --ink-light-muted: #706780;
+      --border-light: #e7e2ef;
+      --border-light-subtle: #f0ecf6;
+      --accent-lime: #b4f839;
+      --accent-lime-dim: rgba(180, 248, 57, 0.35);
+      --accent-lime-ink: #3f6212;
+    }
+    html { scroll-behavior: smooth; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg-void);
+      color: #f5f3fa;
+      font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      min-height: 520px;
+      overflow: hidden;
+      background: var(--bg-void);
+    }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      display: block;
+      pointer-events: none;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.62) 34%, rgba(0, 0, 0, 0.34) 56%, rgba(0, 0, 0, 0.14) 78%, rgba(0, 0, 0, 0.24) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.50) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, 0.66) 100%),
+        radial-gradient(ellipse at 68% 48%, rgba(0, 0, 0, 0) 32%, rgba(0, 0, 0, 0.48) 100%);
+    }
+    .ui { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+    .ui a, .ui button { pointer-events: auto; }
+    .hero-headline {
+      --hl-fs: clamp(42px, min(8.2vw, 15vh), 136px);
+      position: absolute;
+      left: var(--pad-x);
+      top: 44%;
+      transform: translateY(-50%);
+      max-width: calc(100% - var(--pad-x) * 2);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      color: #f2f2f2;
+      font-weight: 800;
+      font-size: var(--hl-fs);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.45);
+      user-select: text;
+    }
+    .hl-line {
+      display: block;
+      white-space: nowrap;
+    }
+    .hl-line--mid {
+      font-size: 0.75em;
+      letter-spacing: -0.05em;
+      line-height: 1.08;
+    }
+
+    .ui a:focus-visible, .ui button:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    /* NAV */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: clamp(24px, 4.7vh, 40px) var(--pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+    }
+    .nav:not(.nav--scrolled) {
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+    }
+    .nav.nav--scrolled {
+      padding: 16px var(--pad-x);
+      background: var(--bg-plum);
+      border-bottom-color: #261c36;
+      color: #f5f3fa;
+    }
+    .nav.nav--scrolled.nav--light {
+      background: #ffffff;
+      border-bottom-color: var(--border-light);
+      color: var(--ink-light);
+    }
+    .nav a:focus-visible {
+      outline: 2px solid var(--accent-lime);
+      outline-offset: 3px;
+    }
+    .nav.nav--scrolled.nav--light a:focus-visible {
+      outline-color: var(--accent-lime-ink);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: currentColor;
+      text-decoration: none;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .logo-mark {
+      width: 20px;
+      height: 40px;
+      background: currentColor;
+      border-radius: 0 20px 20px 0;
+      display: block;
+      flex: none;
+      transform-origin: right center;
+      transition: transform .25s ease;
+    }
+    .nav.nav--scrolled .logo-mark {
+      transform: scale(0.8);
+    }
+    .logo b { font-weight: 700; }
+    .logo span { font-weight: 400; }
+    .nav-links {
+      display: flex;
+      gap: clamp(20px, 4.1vw, 60px);
+      list-style: none;
+    }
+    .nav-links a {
+      color: currentColor;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      position: relative;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 1px;
+      background: var(--accent-lime);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .35s ease;
+    }
+    .nav.nav--scrolled.nav--light .nav-links a::after {
+      background: var(--accent-lime-ink);
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* PAGINATION DOTS */
+    .dots {
+      position: absolute;
+      right: calc(var(--pad-x) - 7px);
+      top: 49.4%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 33px;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: #fff;
+      cursor: pointer;
+      padding: 0;
+      transition: background .25s;
+    }
+    .dot.active { background: transparent; }
+
+    /* TAGLINE */
+    .tagline {
+      position: absolute;
+      left: var(--pad-x);
+      bottom: clamp(40px, 7.5vh, 70px);
+      font-size: clamp(24px, 2.65vw, 44px);
+      line-height: 1.2;
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.55);
+    }
+    .tagline strong { font-weight: 700; display: block; }
+
+    /* CTA ROW */
+    .cta-row {
+      position: absolute;
+      left: 45.6%;
+      right: -1vw;
+      top: 88.7%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+    }
+    .cta {
+      flex: none;
+      padding: 0 15px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid rgba(255, 255, 255, .85);
+      border-radius: 6px;
+      background: rgba(0, 0, 0, .15);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 400;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .25s, color .25s;
+    }
+    .cta:hover { background: #fff; color: #000; }
+    .cta-line {
+      flex: 1;
+      height: 1.5px;
+      background: rgba(255, 255, 255, .8);
+      min-width: 40px;
+    }
+    .count {
+      flex: none;
+      font-size: clamp(140px, 19.8vw, 360px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, .9);
+      transform: translateY(6%);
+      user-select: none;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px), (max-aspect-ratio: 1/1) {
+      .hero-video { object-position: 72% center; }
+      .hero-scrim {
+        background:
+          linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.56) 55%, rgba(0, 0, 0, 0.42) 100%),
+          linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.16) 28%, rgba(0, 0, 0, 0.16) 64%, rgba(0, 0, 0, 0.72) 100%);
+      }
+      .hero-headline {
+        --hl-fs: clamp(36px, 11vw, 96px);
+        top: 40%;
+        max-width: calc(100% - var(--pad-x) * 2 - 24px);
+      }
+      .tagline { bottom: clamp(150px, 20vh, 220px); }
+      .cta-row {
+        left: var(--pad-x);
+        right: -3vw;
+        top: auto;
+        bottom: 24px;
+        transform: none;
+      }
+      .count { font-size: clamp(120px, 22vw, 200px); }
+    }
+    @media (max-width: 640px) {
+      .nav-links { gap: 16px; }
+      .nav-links a, .logo { font-size: 13px; }
+      .dots { gap: 20px; right: 16px; }
+      .dot { width: 10px; height: 10px; }
+      .cta-row { right: -8vw; }
+      .count { font-size: 120px; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 11px; }
+      .logo { font-size: 12px; gap: 6px; }
+      .logo-mark { width: 14px; height: 28px; }
+    }
+
+    /* EDITORIAL LIGHT / DARK PORTFOLIO SECTIONS */
+    .editorial {
+      background: #ffffff;
+      color: var(--ink-light);
+      font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    }
+    .ed-section {
+      --ed-bg: #ffffff;
+      --ed-fg: var(--ink-light);
+      --ed-kicker: var(--ink-light-sub);
+      --ed-muted: var(--ink-light-muted);
+      --ed-border: var(--border-light);
+      --ed-card-bg: #ffffff;
+      --ed-card-hover: #faf8fc;
+      --ed-card-border: var(--border-light);
+      --ed-subtle-border: var(--border-light-subtle);
+      --ed-btn-border: #d6cfe2;
+      --ed-btn-bg: #ffffff;
+      --ed-tab-color: #3d364a;
+      --ed-focus: var(--accent-lime-ink);
+      padding: clamp(72px, 9vw, 128px) var(--pad-x);
+      background: var(--ed-bg);
+      color: var(--ed-fg);
+      border-top: 1px solid var(--ed-border);
+      scroll-margin-top: 64px;
+    }
+    .ed-section--first { border-top: none; }
+    .ed-section--dark {
+      --ed-bg: var(--bg-plum);
+      --ed-fg: #f5f3fa;
+      --ed-kicker: #b6aec6;
+      --ed-muted: #9c92b0;
+      --ed-border: var(--border-plum);
+      --ed-card-bg: var(--bg-plum-card);
+      --ed-card-hover: var(--bg-plum-card-hover);
+      --ed-card-border: var(--border-plum-card);
+      --ed-subtle-border: #261c38;
+      --ed-btn-border: #3a2d52;
+      --ed-btn-bg: var(--bg-plum-card);
+      --ed-tab-color: #d6cfe4;
+      --ed-focus: var(--accent-lime);
+      background:
+        radial-gradient(ellipse 52% 48% at 14% 18%, rgba(124, 58, 173, 0.14) 0%, transparent 72%),
+        radial-gradient(ellipse 46% 52% at 88% 82%, rgba(88, 28, 135, 0.12) 0%, transparent 72%),
+        var(--ed-bg);
+    }
+    .ed-section--dark .ed-num,
+    .ed-section--dark .skill-index {
+      color: var(--accent-lime);
+    }
+    .ed-section--dark.ed-section--contact {
+      --ed-bg: var(--bg-plum-deep);
+      --ed-btn-border: #3a2d52;
+      --ed-btn-bg: transparent;
+      --ed-border: var(--border-plum);
+      background:
+        radial-gradient(ellipse 50% 60% at 84% 24%, rgba(124, 58, 173, 0.13) 0%, transparent 72%),
+        radial-gradient(ellipse 42% 48% at 12% 86%, rgba(88, 28, 135, 0.10) 0%, transparent 72%),
+        var(--ed-bg);
+    }
+    .editorial a:focus-visible,
+    .editorial button:focus-visible {
+      outline: 2px solid var(--ed-focus, var(--ink-light));
+      outline-offset: 3px;
+    }
+    .ed-footer a:focus-visible {
+      outline: 2px solid var(--accent-lime);
+      outline-offset: 3px;
+    }
+    .ed-container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* Section Header */
+    .ed-head {
+      display: grid;
+      grid-template-columns: minmax(72px, 120px) 1fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: clamp(40px, 5vw, 64px);
+    }
+    .ed-num {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ed-muted);
+      font-variant-numeric: tabular-nums;
+      padding-top: 6px;
+    }
+    .ed-kicker {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ed-kicker);
+      margin-bottom: 12px;
+    }
+    .ed-title {
+      font-size: clamp(28px, 3.6vw, 48px);
+      line-height: 1.25;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ed-fg);
+      text-wrap: balance;
+      max-width: 24ch;
+    }
+
+    /* 01. About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+    .about-name {
+      font-size: clamp(22px, 2vw, 28px);
+      font-weight: 600;
+      color: var(--ink-light);
+      margin-bottom: 6px;
+    }
+    .about-role {
+      font-size: 15px;
+      color: var(--ink-light-sub);
+      margin-bottom: 24px;
+    }
+    .about-bio {
+      font-size: 16px;
+      line-height: 1.85;
+      color: #2d2638;
+      max-width: 58ch;
+    }
+    .about-facts { border-top: 1px solid var(--border-light); }
+    .fact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 15px;
+    }
+    .fact-label {
+      color: var(--ink-light-muted);
+      white-space: nowrap;
+      flex: none;
+    }
+    .fact-value {
+      color: var(--ink-light);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: clamp(48px, 6vw, 72px);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .metric-cell {
+      padding: clamp(24px, 3vw, 36px) 24px clamp(24px, 3vw, 36px) 0;
+      border-right: 1px solid var(--border-light);
+    }
+    .metric-cell:not(:first-child) { padding-left: clamp(20px, 3vw, 36px); }
+    .metric-cell:last-child { border-right: none; }
+    .metric-val {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink-light);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 10px;
+    }
+    .metric-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-light-sub);
+    }
+
+    /* 02. Skills */
+    .skills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+    .skill-tab {
+      appearance: none;
+      border: 1px solid var(--ed-btn-border);
+      background: var(--ed-btn-bg);
+      color: var(--ed-tab-color);
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .skill-tab:hover {
+      border-color: var(--accent-lime-dim);
+      color: var(--ed-fg);
+    }
+    .skill-tab.active {
+      background: var(--accent-lime);
+      border-color: var(--accent-lime);
+      color: var(--bg-plum);
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--ed-card-border);
+      border-left: 1px solid var(--ed-card-border);
+    }
+    .skill-card {
+      padding: clamp(28px, 3.5vw, 44px);
+      border-right: 1px solid var(--ed-card-border);
+      border-bottom: 1px solid var(--ed-card-border);
+      background: var(--ed-card-bg);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .skill-card[hidden] { display: none; }
+    .skill-card:hover {
+      background: var(--ed-card-hover);
+      box-shadow: inset 0 0 0 1px rgba(180, 248, 57, 0.28);
+    }
+    .skill-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .skill-index {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ed-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .skill-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ed-fg);
+      margin-bottom: 12px;
+    }
+    .skill-tools {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ed-fg);
+      line-height: 1.7;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--ed-subtle-border);
+    }
+    .skill-desc {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ed-kicker);
+    }
+
+    /* 03. Projects */
+    .projects-list {
+      border-top: 1px solid var(--border-light);
+    }
+    .project-row {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.92fr) 1.08fr;
+      gap: clamp(28px, 4.5vw, 64px);
+      align-items: center;
+      padding: clamp(36px, 4.5vw, 56px) 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .project-visual {
+      aspect-ratio: 16 / 9;
+      background: #f6f4fa;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .project-row:hover .project-visual {
+      border-color: var(--accent-lime-ink);
+      transform: translateY(-2px);
+    }
+    .project-visual--cover-01 { background: #e9f2fc; }
+    .project-visual--cover-02 { background: #e8f0fc; }
+    .project-visual--cover-03 { background: #eceef1; }
+    .project-visual--cover-04 { background: #121318; }
+    .project-visual--cover-05 { background: #e8ecf5; }
+    .project-visual--cover-06 { background: #0d1220; }
+    .project-visual--cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .project-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-light-sub);
+      margin-bottom: 12px;
+    }
+    .project-meta-num {
+      font-weight: 600;
+      color: var(--ink-light);
+      font-variant-numeric: tabular-nums;
+    }
+    .project-title {
+      font-size: clamp(24px, 2.5vw, 32px);
+      font-weight: 600;
+      color: var(--ink-light);
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+    }
+    .project-summary {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #3d364a;
+      margin-bottom: 24px;
+      max-width: 54ch;
+    }
+    .project-outcomes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      padding: 18px 0;
+      border-top: 1px solid var(--border-light-subtle);
+      border-bottom: 1px solid var(--border-light-subtle);
+      margin-bottom: 24px;
+    }
+    .outcome-val {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-light);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+    .outcome-label {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-light-sub);
+    }
+    .project-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 22px;
+      border: 1px solid var(--ink-light);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-light);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .project-btn:hover {
+      background: var(--ink-light);
+      border-color: var(--ink-light);
+      color: #ffffff;
+    }
+    .project-btn:hover span {
+      color: var(--accent-lime);
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(28px, 3.5vw, 44px);
+      margin-top: clamp(40px, 5vw, 56px);
+    }
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .project-card:hover .project-visual {
+      border-color: var(--accent-lime-ink);
+      transform: translateY(-2px);
+    }
+    .project-card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding-top: 22px;
+    }
+    .project-card .project-title {
+      font-size: clamp(21px, 2vw, 26px);
+      margin-bottom: 10px;
+    }
+    .project-card .project-summary {
+      font-size: 14px;
+      line-height: 1.75;
+      margin-bottom: 20px;
+      max-width: none;
+    }
+    .project-focus-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border-light-subtle);
+      border-bottom: 1px solid var(--border-light-subtle);
+      margin-top: auto;
+      margin-bottom: 20px;
+    }
+    .focus-label {
+      font-size: 12px;
+      color: var(--ink-light-muted);
+      margin-bottom: 4px;
+    }
+    .focus-value {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--ink-light);
+    }
+    .project-card .project-btn {
+      align-self: flex-start;
+    }
+
+    /* 04. Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+    .contact-lead {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ed-kicker);
+      max-width: 44ch;
+      margin-top: 16px;
+    }
+    .contact-list { border-top: 1px solid var(--ed-border); }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--ed-border);
+    }
+    .contact-item-label {
+      font-size: 13px;
+      color: var(--ed-muted);
+      margin-bottom: 4px;
+    }
+    .contact-item-value {
+      font-size: clamp(18px, 1.8vw, 22px);
+      font-weight: 600;
+      color: var(--ed-fg);
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .contact-item-value:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--accent-lime);
+      text-underline-offset: 4px;
+    }
+    .copy-btn {
+      appearance: none;
+      flex: none;
+      height: 40px;
+      padding: 0 16px;
+      border: 1px solid var(--ed-btn-border);
+      border-radius: 6px;
+      background: var(--ed-btn-bg);
+      color: var(--ed-fg);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .copy-btn:hover {
+      border-color: var(--accent-lime);
+      color: var(--accent-lime);
+    }
+    .copy-btn.copied {
+      background: var(--accent-lime);
+      border-color: var(--accent-lime);
+      color: var(--bg-plum-deep);
+    }
+
+    /* Editorial Footer */
+    .ed-footer {
+      padding: 28px var(--pad-x);
+      background: var(--bg-void);
+      border-top: 1px solid #211730;
+    }
+    .ed-footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: #9c92b0;
+    }
+    .back-top {
+      color: #f5f3fa;
+      text-decoration: none;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .back-top:hover {
+      color: var(--accent-lime);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-lime);
+      text-underline-offset: 4px;
+    }
+
+    /* Full-Screen Project Detail View */
+    body.detail-active #main-nav,
+    body.detail-active #hero,
+    body.detail-active .editorial {
+      display: none;
+    }
+    .project-detail-view {
+      min-height: 100vh;
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 56% 42% at 16% 10%, rgba(124, 58, 173, 0.16) 0%, transparent 72%),
+        radial-gradient(ellipse 48% 46% at 86% 68%, rgba(88, 28, 135, 0.13) 0%, transparent 74%),
+        var(--bg-plum);
+      color: #f5f3fa;
+      font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    }
+    .project-detail-view[hidden] { display: none; }
+    .detail-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      padding: 14px var(--pad-x);
+      background: rgba(11, 7, 18, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid #261c36;
+    }
+    .detail-topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .detail-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: none;
+    }
+    .detail-back-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border: 1px solid #3a2d52;
+      border-radius: 6px;
+      background: transparent;
+      color: #f5f3fa;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    .detail-back-btn:hover {
+      border-color: var(--accent-lime);
+      color: var(--accent-lime);
+      background: rgba(180, 248, 57, 0.06);
+    }
+    .detail-top-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: #c4bdd4;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    .detail-top-btn:hover {
+      color: var(--accent-lime);
+      background: rgba(180, 248, 57, 0.06);
+      border-color: rgba(180, 248, 57, 0.28);
+    }
+    .detail-back-btn:focus-visible,
+    .detail-top-btn:focus-visible,
+    .detail-nav-card:focus-visible {
+      outline: 2px solid var(--accent-lime);
+      outline-offset: 3px;
+    }
+    .detail-progress {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #b6aec6;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .detail-progress strong {
+      color: var(--accent-lime);
+      font-weight: 600;
+    }
+    .detail-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: calc(68px + clamp(36px, 5.5vw, 72px)) var(--pad-x) clamp(64px, 8vw, 108px);
+      animation: detailEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes detailEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .detail-header {
+      margin-bottom: clamp(32px, 4.4vw, 48px);
+    }
+    .detail-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 14px;
+      color: #b6aec6;
+      margin-bottom: 14px;
+    }
+    .detail-meta-num {
+      color: var(--accent-lime);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .detail-title {
+      font-size: clamp(32px, 4.6vw, 56px);
+      line-height: 1.16;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f5f3fa;
+      text-wrap: balance;
+    }
+    .detail-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: clamp(44px, 6vw, 72px);
+    }
+    .detail-metric-box {
+      background: var(--bg-plum-card);
+      border: 1px solid var(--border-plum-card);
+      border-radius: 12px;
+      padding: clamp(22px, 3vw, 32px);
+    }
+    .detail-metric-val {
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--accent-lime);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 10px;
+    }
+    .detail-metric-label {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #c4bdd4;
+    }
+    .detail-sections {
+      border-top: 1px solid var(--border-plum);
+      margin-bottom: clamp(52px, 7vw, 84px);
+    }
+    .detail-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 280px) 1fr;
+      gap: clamp(16px, 4vw, 56px);
+      padding: clamp(28px, 3.8vw, 44px) 0;
+      border-bottom: 1px solid var(--border-plum);
+      align-items: start;
+    }
+    .detail-row-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .detail-row-num {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-lime);
+      font-variant-numeric: tabular-nums;
+    }
+    .detail-row-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #f5f3fa;
+    }
+    .detail-row-body {
+      font-size: 16px;
+      line-height: 1.9;
+      color: #d6cfe4;
+      max-width: 66ch;
+    }
+    .detail-gallery-section {
+      margin-bottom: clamp(52px, 7vw, 84px);
+    }
+    .detail-gallery-section[hidden] {
+      display: none;
+    }
+    .detail-gallery-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: clamp(20px, 2.8vw, 28px);
+    }
+    .detail-gallery-stack {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-plum-card);
+      background: var(--bg-plum-card);
+      font-size: 0;
+      line-height: 0;
+    }
+    .detail-gallery-img,
+    .detail-gallery-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: var(--bg-plum-card);
+    }
+    .detail-gallery-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      padding: 28px;
+      background: var(--bg-plum-card);
+      color: #9c92b0;
+      font-size: 14px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .detail-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .detail-nav-card {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: clamp(22px, 3vw, 32px);
+      border: 1px solid var(--border-plum-card);
+      border-radius: 12px;
+      background: var(--bg-plum-card);
+      color: #f5f3fa;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .detail-nav-card--next {
+      text-align: right;
+      align-items: flex-end;
+    }
+    .detail-nav-card:hover {
+      background: var(--bg-plum-card-hover);
+      border-color: var(--accent-lime-dim);
+      transform: translateY(-2px);
+    }
+    .detail-nav-dir {
+      font-size: 13px;
+      font-weight: 500;
+      color: #9c92b0;
+      transition: color 0.2s ease;
+    }
+    .detail-nav-card:hover .detail-nav-dir {
+      color: var(--accent-lime);
+    }
+    .detail-nav-target {
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 600;
+      color: #f5f3fa;
+      line-height: 1.3;
+    }
+    .detail-nav-num {
+      color: #9c92b0;
+      font-weight: 500;
+      font-size: 0.8em;
+      font-variant-numeric: tabular-nums;
+      margin: 0 6px;
+    }
+
+    @media (max-width: 900px) {
+      .ed-head { grid-template-columns: 1fr; gap: 8px; }
+      .about-grid, .project-row, .projects-grid, .contact-grid, .metrics-strip, .detail-row { grid-template-columns: 1fr; }
+      .metric-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-light);
+        padding: 20px 0 !important;
+      }
+      .metric-cell:last-child { border-bottom: none; }
+    }
+    @media (max-width: 640px) {
+      .skills-grid, .project-outcomes, .project-focus-list, .detail-metrics, .detail-nav-grid { grid-template-columns: 1fr; }
+      .detail-nav-card--next { text-align: left; align-items: flex-start; }
+      .detail-topbar-right { gap: 8px; }
+      .detail-back-btn { padding: 0 12px; font-size: 13px; }
+      .detail-top-btn { padding: 0 8px; font-size: 12px; }
+      .ed-footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .nav, .logo-mark, .dot, .cta, .skill-tab, .copy-btn, .project-visual, .detail-back-btn, .detail-top-btn, .detail-nav-card {
+        transition: none;
+      }
+      .detail-inner { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav" id="main-nav">
+    <a href="#hero" class="logo"><i class="logo-mark" aria-hidden="true"></i><b>UIUX</b><span>PORTFOLIO 2026</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </header>
+
+  <section class="hero" id="hero">
+    <video
+      id="hero-video"
+      class="hero-video"
+      src="/assets/aistudio/__2_276b4234.mp4"
+      muted
+      loop
+      playsinline
+      autoplay
+      preload="auto"
+      aria-hidden="true"
+      tabindex="-1"
+    ></video>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="ui">
+      <h1 class="hero-headline">
+        <span class="hl-line">Hi，I'M</span>
+        <span class="hl-line hl-line--mid">HUANG YINYING</span>
+        <span class="hl-line">UIUX</span>
+      </h1>
+      <nav class="dots" aria-label="Slide navigation">
+        <button class="dot" type="button" aria-label="Slide 1"></button>
+        <button class="dot active" type="button" aria-label="Slide 2"></button>
+        <button class="dot" type="button" aria-label="Slide 3"></button>
+      </nav>
+      <p class="tagline">Let's Build the<br>Future of <strong>Design.</strong></p>
+      <div class="cta-row">
+        <a href="#about" class="cta">Explore Now</a>
+        <span class="cta-line" aria-hidden="true"></span>
+        <span class="count" aria-hidden="true">07</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="editorial">
+    <!-- 01 · 自我介绍 -->
+    <section class="ed-section ed-section--first" id="about">
+      <div class="ed-container">
+        <div class="ed-head">
+          <span class="ed-num">01</span>
+          <div>
+            <p class="ed-kicker">自我介绍</p>
+            <h2 class="ed-title">以系统化体验设计与 AIGC 工作流，驱动产品高效落地。</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div>
+            <h3 class="about-name">黄银英</h3>
+            <p class="about-role">UIUX 设计师（AIGC 赋能设计）</p>
+            <p class="about-bio">
+              拥有 7 年全链路设计经验，覆盖移动 App、Web、B 端后台、H5 小程序及平面视觉设计。曾深度参与央视新闻、人民日报、中国移动超级 SIM 卡等头部上线项目的核心设计迭代。具备成熟的 AI 辅助 UI 能力，能够将 AIGC 高效融入产品体验探索与视觉产出流程，兼顾规范化还原与业务增长转化。
+            </p>
+          </div>
+          <div class="about-facts">
+            <div class="fact-row">
+              <span class="fact-label">从业经验</span>
+              <span class="fact-value">7 年全链路 UI/UX 与视觉经验</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">核心方向</span>
+              <span class="fact-value">移动端界面体系 · 设计规范 · AIGC 提效</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">最高学历</span>
+              <span class="fact-value">广东开放大学 · 计算机科学与技术（本科）</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">所在城市</span>
+              <span class="fact-value">广州 · 天河</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-cell">
+            <div class="metric-val">7 年</div>
+            <p class="metric-desc">覆盖移动 App、Web、B 端后台与平面全链路设计实战沉淀</p>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">60+</div>
+            <p class="metric-desc">主导落地高频组件化设计规范，研发还原度从 70% 提升至 90%+</p>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">40%–60%</div>
+            <p class="metric-desc">通过组件复用、AIGC 工作流与交互路径重构实现跨团队提效</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · 技能展示 -->
+    <section class="ed-section ed-section--dark" id="skills">
+      <div class="ed-container">
+        <div class="ed-head">
+          <span class="ed-num">02</span>
+          <div>
+            <p class="ed-kicker">技能展示</p>
+            <h2 class="ed-title">从视觉规范到 AI 提效的全维度设计能力矩阵。</h2>
+          </div>
+        </div>
+
+        <div class="skills-bar" role="tablist" aria-label="技能分类筛选">
+          <button class="skill-tab active" type="button" data-skill-filter="all" aria-selected="true">全部能力</button>
+          <button class="skill-tab" type="button" data-skill-filter="tools" aria-selected="false">UI·UX 工具</button>
+          <button class="skill-tab" type="button" data-skill-filter="proto" aria-selected="false">原型与交互</button>
+          <button class="skill-tab" type="button" data-skill-filter="ai" aria-selected="false">AI 设计辅助</button>
+          <button class="skill-tab" type="button" data-skill-filter="system" aria-selected="false">设计能力</button>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card" data-skill-cat="tools">
+            <div class="skill-card-top">
+              <span class="skill-index">01</span>
+            </div>
+            <h3 class="skill-title">UI / UX 工具</h3>
+            <p class="skill-tools">Sketch · Figma · Photoshop · Illustrator</p>
+            <p class="skill-desc">具备扎实的界面设计与全链路视觉表现功底，能够独立承担高保真界面、运营视觉及品牌物料输出，并高效维护跨平台设计资产库。</p>
+          </article>
+
+          <article class="skill-card" data-skill-cat="proto">
+            <div class="skill-card-top">
+              <span class="skill-index">02</span>
+            </div>
+            <h3 class="skill-title">原型与交互</h3>
+            <p class="skill-tools">Axure · Figma Prototyping · 用户旅程图 · 线框图 · 信息架构</p>
+            <p class="skill-desc">擅长复杂业务流程拆解与多角色交互梳理，通过信息层级规划、流程精简与动态原型验证，持续降低用户操作成本与流失率。</p>
+          </article>
+
+          <article class="skill-card" data-skill-cat="ai">
+            <div class="skill-card-top">
+              <span class="skill-index">03</span>
+            </div>
+            <h3 class="skill-title">AI 设计辅助</h3>
+            <p class="skill-tools">Midjourney · ChatGPT · Codex · 即梦 · 可灵 · Nano Banana · Figma Make</p>
+            <p class="skill-desc">率先将 AIGC 工具链落地至团队日常作业流，用于活动主视觉探索、高频运营海报生成精修与原型辅助构建，大幅缩短出图与交付周期。</p>
+          </article>
+
+          <article class="skill-card" data-skill-cat="system">
+            <div class="skill-card-top">
+              <span class="skill-index">04</span>
+            </div>
+            <h3 class="skill-title">设计能力与工程思维</h3>
+            <p class="skill-tools">App UI 体系 · 组件化规范 · 移动端交互趋势 · 数据驱动改版</p>
+            <p class="skill-desc">拥有成熟的移动客户端界面实战经验与计算机本科背景，理解研发实现边界与数据指标口径，保障设计方案高质量还原与业务转化落地。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · 项目展示 -->
+    <section class="ed-section" id="projects">
+      <div class="ed-container">
+        <div class="ed-head">
+          <span class="ed-num">03</span>
+          <div>
+            <p class="ed-kicker">项目展示</p>
+            <h2 class="ed-title">精选上线项目与跨端专项实践，兼顾体验规范与 AIGC 提效。</h2>
+          </div>
+        </div>
+
+        <div class="projects-list">
+          <!-- Project 1: 央视新闻 APP -->
+          <article class="project-row">
+            <div class="project-visual project-visual--cover project-visual--cover-01" data-project="cctv" role="button" tabindex="0" aria-label="查看央视新闻 APP 项目详情">
+              <img
+                src="/assets/project-covers/cover-01.webp"
+                alt="央视新闻 APP 全局体验升级封面图"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div>
+              <div class="project-meta">
+                <span class="project-meta-num">01</span>
+                <span aria-hidden="true">/</span>
+                <span>移动客户端 · 组件化规范与 AIGC 提效</span>
+              </div>
+              <h3 class="project-title">央视新闻 APP</h3>
+              <p class="project-summary">
+                主导信息流、直播、UGC 等核心模块持续迭代；制定覆盖 60+ 高频组件的跨端设计规范，并引入 AI 生成与人工精修结合的海报工作流，全面提升产研协作效率与内容产能。
+              </p>
+              <div class="project-outcomes">
+                <div>
+                  <div class="outcome-val">70% → 90%+</div>
+                  <p class="outcome-label">开发还原度跃升，协作效率提升约 40%，交付周期缩短至 2 天内</p>
+                </div>
+                <div>
+                  <div class="outcome-val">20 → 50+ 张/月</div>
+                  <p class="outcome-label">AI 工作流使单张节日海报周期由 1 天缩短至 2 小时</p>
+                </div>
+              </div>
+              <button class="project-btn" type="button" data-project="cctv">查看项目详情 <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+
+          <!-- Project 2: 超级 SIM 卡 -->
+          <article class="project-row">
+            <div class="project-visual project-visual--cover project-visual--cover-02" data-project="supersim" role="button" tabindex="0" aria-label="查看超级 SIM 卡项目详情">
+              <img
+                src="/assets/project-covers/cover-02.webp?v=2"
+                alt="中国移动超级 SIM 卡封面图"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div>
+              <div class="project-meta">
+                <span class="project-meta-num">02</span>
+                <span aria-hidden="true">/</span>
+                <span>C 端流程与 B 端后台 · 转化与效率双提升</span>
+              </div>
+              <h3 class="project-title">超级 SIM 卡</h3>
+              <p class="project-summary">
+                面向用户开卡链路冗长易流失的问题，重构引导流程与进度可视化机制；同时梳理运营管理后台报表看板信息架构，大幅缩短高频业务查询路径。
+              </p>
+              <div class="project-outcomes">
+                <div>
+                  <div class="outcome-val">8 步 → 4 步</div>
+                  <p class="outcome-label">精简开卡引导并强化进度反馈，开卡成功率提升约 15%</p>
+                </div>
+                <div>
+                  <div class="outcome-val">5 步 → 2 步</div>
+                  <p class="outcome-label">重塑后台看板与查询路径，日均操作效率提升约 60%</p>
+                </div>
+              </div>
+              <button class="project-btn" type="button" data-project="supersim">查看项目详情 <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 3: 和酒店小程序 -->
+          <article class="project-card">
+            <div class="project-visual project-visual--cover project-visual--cover-03" data-project="hehotel" role="button" tabindex="0" aria-label="查看和酒店小程序项目详情">
+              <img
+                src="/assets/project-covers/cover-03.webp"
+                alt="和酒店小程序改版封面图"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="project-card-body">
+              <div class="project-meta">
+                <span class="project-meta-num">03</span>
+                <span aria-hidden="true">/</span>
+                <span>微信小程序 · 中国移动住宿预订改版</span>
+              </div>
+              <h3 class="project-title">和酒店小程序</h3>
+              <p class="project-summary">
+                面向中国移动旗下住宿服务品牌的小程序改版设计，围绕城市与日期检索、酒店列表比对、会员专享价呈现与订单服务等核心路径优化信息层级与移动端操作手感。
+              </p>
+              <div class="project-focus-list">
+                <div>
+                  <p class="focus-label">核心聚焦</p>
+                  <p class="focus-value">预订主流程 · 房型展示 · 会员权益</p>
+                </div>
+                <div>
+                  <p class="focus-label">常用工具</p>
+                  <p class="focus-value">Figma · Sketch · Axure</p>
+                </div>
+              </div>
+              <button class="project-btn" type="button" data-project="hehotel">查看项目详情 <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+
+          <!-- Project 4: 网页设计 -->
+          <article class="project-card">
+            <div class="project-visual project-visual--cover project-visual--cover-04" data-project="webdesign" role="button" tabindex="0" aria-label="查看网页设计项目详情">
+              <img
+                src="/assets/project-covers/cover-04.webp"
+                alt="央视新闻 Web 设计复盘封面图"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="project-card-body">
+              <div class="project-meta">
+                <span class="project-meta-num">04</span>
+                <span aria-hidden="true">/</span>
+                <span>Web 端界面 · 央视新闻 Web 设计复盘</span>
+              </div>
+              <h3 class="project-title">网页设计</h3>
+              <p class="project-summary">
+                围绕央视新闻网页版视觉与体验升级展开设计复盘，统筹头条新闻、快讯与专题栏目的信息密度与栅格规范，兼顾桌面端快速浏览效率与权威新闻质感。
+              </p>
+              <div class="project-focus-list">
+                <div>
+                  <p class="focus-label">核心聚焦</p>
+                  <p class="focus-value">新闻门户改版 · 视觉层级 · 栅格规范</p>
+                </div>
+                <div>
+                  <p class="focus-label">常用工具</p>
+                  <p class="focus-value">Figma · Photoshop · Illustrator</p>
+                </div>
+              </div>
+              <button class="project-btn" type="button" data-project="webdesign">查看项目详情 <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+
+          <!-- Project 5: B端设计 -->
+          <article class="project-card">
+            <div class="project-visual project-visual--cover project-visual--cover-05" data-project="b2bdesign" role="button" tabindex="0" aria-label="查看B端设计项目详情">
+              <img
+                src="/assets/project-covers/cover-05.webp"
+                alt="5G 快签后台管理系统封面图"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="project-card-body">
+              <div class="project-meta">
+                <span class="project-meta-num">05</span>
+                <span aria-hidden="true">/</span>
+                <span>中后台系统 · 5G 快签后台管理系统</span>
+              </div>
+              <h3 class="project-title">B端设计</h3>
+              <p class="project-summary">
+                聚焦 5G 快签后台管理系统的视觉升级与体验重构，系统梳理企业管理、合同发起统计、渠道分析与日志查询结构，通过清晰的图表与组件规范提升操作流畅度。
+              </p>
+              <div class="project-focus-list">
+                <div>
+                  <p class="focus-label">核心聚焦</p>
+                  <p class="focus-value">数据看板 · 统计报表 · 组件沉淀</p>
+                </div>
+                <div>
+                  <p class="focus-label">常用工具</p>
+                  <p class="focus-value">Figma · Axure · Design System</p>
+                </div>
+              </div>
+              <button class="project-btn" type="button" data-project="b2bdesign">查看项目详情 <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+
+          <!-- Project 6: AIGC -->
+          <article class="project-card">
+            <div class="project-visual project-visual--cover project-visual--cover-06" data-project="aigc" role="button" tabindex="0" aria-label="查看AIGC项目详情">
+              <img
+                src="/assets/project-covers/cover-06.webp"
+                alt="AIGC 柴犬探险系列四联海报封面图"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="project-card-body">
+              <div class="project-meta">
+                <span class="project-meta-num">06</span>
+                <span aria-hidden="true">/</span>
+                <span>AIGC 赋能 · 柴犬探险系列视觉创作</span>
+              </div>
+              <h3 class="project-title">AIGC</h3>
+              <p class="project-summary">
+                以“柴犬探险”四联系列海报（心之所向 / 微光之路 / 对话万物 / 惊奇贮藏所）为例，保持角色 IP 一致性与光影氛围连贯，融合 AI 生图、排版精修与动态素材延展。
+              </p>
+              <div class="project-focus-list">
+                <div>
+                  <p class="focus-label">核心聚焦</p>
+                  <p class="focus-value">IP 一致性 · 系列海报 · 氛围光影</p>
+                </div>
+                <div>
+                  <p class="focus-label">常用工具</p>
+                  <p class="focus-value">Midjourney · 即梦 · 可灵 · Nano Banana</p>
+                </div>
+              </div>
+              <button class="project-btn" type="button" data-project="aigc">查看项目详情 <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · 联系方式 -->
+    <section class="ed-section ed-section--dark ed-section--contact" id="contact">
+      <div class="ed-container">
+        <div class="ed-head">
+          <span class="ed-num">04</span>
+          <div>
+            <p class="ed-kicker">联系方式</p>
+            <h2 class="ed-title">期待与您交流合作，共同打造兼具美感与效率的产品体验。</h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div>
+            <p class="contact-lead">
+              欢迎就资深 UI/UX 设计岗位、全链路体验升级、设计系统建设以及 AIGC 设计工作流落地进行深入沟通，可通过下方电话或邮箱直接联系。
+            </p>
+          </div>
+          <div class="contact-list">
+            <div class="contact-item">
+              <div>
+                <div class="contact-item-label">联系电话</div>
+                <a class="contact-item-value" href="tel:17666559605">17666559605</a>
+              </div>
+              <button class="copy-btn" type="button" data-copy="17666559605">复制号码</button>
+            </div>
+            <div class="contact-item">
+              <div>
+                <div class="contact-item-label">电子邮箱</div>
+                <a class="contact-item-value" href="mailto:996118619@qq.com">996118619@qq.com</a>
+              </div>
+              <button class="copy-btn" type="button" data-copy="996118619@qq.com">复制邮箱</button>
+            </div>
+            <div class="contact-item">
+              <div>
+                <div class="contact-item-label">所在地点</div>
+                <span class="contact-item-value">广州 · 天河</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="ed-footer">
+      <div class="ed-footer-inner">
+        <span>黄银英 · UIUX 设计师（AIGC 赋能设计）</span>
+        <a href="#hero" class="back-top">回到顶部 ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Full-Screen Project Detail View -->
+  <article class="project-detail-view" id="project-detail-view" aria-labelledby="detail-title" hidden>
+    <header class="detail-topbar">
+      <div class="detail-topbar-inner">
+        <button class="detail-back-btn" id="detail-back-btn" type="button">
+          <span aria-hidden="true">←</span>
+          <span>返回项目列表</span>
+        </button>
+        <div class="detail-topbar-right">
+          <div class="detail-progress" id="detail-progress" aria-live="polite"></div>
+          <button class="detail-top-btn" id="detail-top-btn" type="button" aria-label="回到详情页顶部">回到顶部 <span aria-hidden="true">↑</span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="detail-inner" id="detail-inner">
+      <div class="detail-header">
+        <div class="detail-meta">
+          <span class="detail-meta-num" id="detail-meta-num"></span>
+          <span aria-hidden="true">/</span>
+          <span id="detail-meta-cat"></span>
+        </div>
+        <h2 class="detail-title" id="detail-title"></h2>
+      </div>
+
+      <div class="detail-metrics" id="detail-metrics"></div>
+
+      <div class="detail-sections">
+        <div class="detail-row">
+          <div class="detail-row-head">
+            <span class="detail-row-num">01</span>
+            <h3 class="detail-row-title">项目背景与痛点</h3>
+          </div>
+          <p class="detail-row-body" id="detail-challenge"></p>
+        </div>
+        <div class="detail-row">
+          <div class="detail-row-head">
+            <span class="detail-row-num">02</span>
+            <h3 class="detail-row-title">设计策略与落地</h3>
+          </div>
+          <p class="detail-row-body" id="detail-solution"></p>
+        </div>
+        <div class="detail-row">
+          <div class="detail-row-head">
+            <span class="detail-row-num">03</span>
+            <h3 class="detail-row-title">工具与方法</h3>
+          </div>
+          <p class="detail-row-body" id="detail-tools"></p>
+        </div>
+      </div>
+
+      <section class="detail-gallery-section" id="detail-gallery-section" aria-labelledby="detail-gallery-title" hidden>
+        <div class="detail-gallery-head">
+          <span class="detail-row-num">04</span>
+          <h3 class="detail-row-title" id="detail-gallery-title">项目展示</h3>
+        </div>
+        <div class="detail-gallery-stack" id="detail-gallery-stack"></div>
+      </section>
+
+      <nav class="detail-nav-grid" aria-label="上下篇项目切换">
+        <button class="detail-nav-card" id="detail-prev-btn" type="button">
+          <span class="detail-nav-dir">← 上一个项目</span>
+          <span class="detail-nav-target" id="detail-prev-title"></span>
+        </button>
+        <button class="detail-nav-card detail-nav-card--next" id="detail-next-btn" type="button">
+          <span class="detail-nav-dir">下一个项目 →</span>
+          <span class="detail-nav-target" id="detail-next-title"></span>
+        </button>
+      </nav>
+    </div>
+  </article>
+
+  <script id="project-detail-manifest" type="application/json">{}</script>
+  <script>
+    const hero = document.getElementById('hero');
+    const heroVideo = document.getElementById('hero-video');
+    const dotEls = Array.from(document.querySelectorAll('.dot'));
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Smooth anchor scroll for hero & footer links
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (!href || href === '#') {
+          e.preventDefault();
+          return;
+        }
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Pagination dots
+    dotEls.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        dotEls.forEach((d) => d.classList.remove('active'));
+        dot.classList.add('active');
+      });
+    });
+
+    // Visibility-aware video playback (pause when scrolled off-screen or tab hidden)
+    let isHeroVisible = true;
+    function syncVideoPlayback() {
+      if (!heroVideo) return;
+      if (isHeroVisible && !document.hidden && !prefersReducedMotion) {
+        if (heroVideo.paused && !heroVideo.error) {
+          const p = heroVideo.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } else if (!heroVideo.paused) {
+        heroVideo.pause();
+      }
+    }
+
+    if (heroVideo) {
+      if (prefersReducedMotion) heroVideo.pause();
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          isHeroVisible = entries[0].isIntersecting;
+          syncVideoPlayback();
+        }, { threshold: 0.01 }).observe(hero);
+      }
+      document.addEventListener('visibilitychange', syncVideoPlayback);
+      syncVideoPlayback();
+    }
+
+    // Skills filter tabs (delegated)
+    const skillsBar = document.querySelector('.skills-bar');
+    const skillTabs = Array.from(document.querySelectorAll('[data-skill-filter]'));
+    const skillCards = Array.from(document.querySelectorAll('[data-skill-cat]'));
+
+    skillsBar.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-skill-filter]');
+      if (!tab) return;
+      const filter = tab.getAttribute('data-skill-filter');
+      skillTabs.forEach((t) => {
+        const isActive = t === tab;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', String(isActive));
+      });
+      skillCards.forEach((card) => {
+        card.hidden = filter !== 'all' && card.getAttribute('data-skill-cat') !== filter;
+      });
+      scheduleNavMeasure();
+    });
+
+    // Full-screen project detail view
+    const PROJECT_ORDER = ['cctv', 'supersim', 'hehotel', 'webdesign', 'b2bdesign', 'aigc'];
+    const PROJECTS = {
+      cctv: {
+        num: '01',
+        cat: '移动客户端 · 组件化规范与 AIGC 提效',
+        title: '央视新闻 APP',
+        cover: '/assets/project-covers/cover-01.webp',
+        alt: '央视新闻 APP 全局体验升级封面图',
+        backdrop: '#e9f2fc',
+        challenge: '产品信息流、直播与 UGC 等核心模块持续迭代，早期存在跨模块视觉样式不统一、开发还原度偏低的问题；同时运营侧高频节日海报需求量大，传统纯人工绘制耗时长。',
+        solution: '独立制定并推行覆盖 60+ 高频组件的标准化设计规范，统一全应用视觉语言与设计走查机制；针对运营海报需求，引入 ChatGPT 创意发散 + 即梦等 AI 生图 + 人工精修的标准化工作流，并被团队采纳为常规作业方式。',
+        tools: 'Figma · Sketch · Photoshop · ChatGPT · 即梦 AI · 组件化设计规范',
+        metrics: [
+          { val: '70% → 90%+', label: '开发视觉还原度大幅提升，设计协作提效约 40%，需求交付缩短至 2 天内' },
+          { val: '20 → 50+ 张/月', label: '节日海报单张周期从 1 天压缩至 2 小时，月均产能实现翻倍增长' }
+        ]
+      },
+      supersim: {
+        num: '02',
+        cat: '通信服务与 B 端后台 · 流程重构与系统提效',
+        title: '超级 SIM 卡',
+        cover: '/assets/project-covers/cover-02.webp?v=2',
+        alt: '中国移动超级 SIM 卡封面图',
+        backdrop: '#e8f0fc',
+        challenge: '用户反馈 C 端开卡步骤过多、流程冗长容易中途放弃；此外运营管理后台数据查询路径分散，日常看板查阅与报表操作效率亟待提升。',
+        solution: '基于用户旅程图重塑开卡引导链路，合并冗余表单将 8 步流程精简为 4 步，并增设清晰的进度可视化反馈以缓解等待焦虑；同时重构运营后台看板布局与核心指标查询入口。',
+        tools: 'Sketch · Axure · Figma Prototyping · 用户旅程图 · B 端数据看板',
+        metrics: [
+          { val: '+15%', label: '开卡步骤从 8 步精简至 4 步，改版后开卡成功率明显提升' },
+          { val: '+60%', label: '后台核心数据查询路径由 5 步缩短至 2 步，日均操作效率大幅提高' }
+        ]
+      },
+      hehotel: {
+        num: '03',
+        cat: '微信小程序 · 中国移动住宿预订改版',
+        title: '和酒店小程序',
+        cover: '/assets/project-covers/cover-03.webp',
+        alt: '和酒店小程序改版封面图',
+        backdrop: '#eceef1',
+        challenge: '面向中国移动旗下住宿服务品牌，用户在小程序端需要快速完成城市与日期检索、酒店评分比对、会员专享价识别及下单决策，信息紧凑且需兼顾轻盈质感。',
+        solution: '围绕预订主链路重组首页 Banner、悬浮检索卡与推荐酒店列表层级，突出入住日期、评分口碑与会员权益标签，优化单手触控操作与视觉呼吸感。',
+        tools: 'Figma · Sketch · Axure · 移动端组件规范 · 小程序交互梳理',
+        metrics: [
+          { val: '预订与会员链路', label: '覆盖城市日期检索、房型推荐、会员专享价与订单服务页面' },
+          { val: '轻量移动端体验', label: '以清晰留白与层次对比提升小程序首屏浏览与操作效率' }
+        ]
+      },
+      webdesign: {
+        num: '04',
+        cat: 'Web 端界面 · 央视新闻 Web 设计复盘',
+        title: '网页设计',
+        cover: '/assets/project-covers/cover-04.webp',
+        alt: '央视新闻 Web 设计复盘封面图',
+        backdrop: '#121318',
+        challenge: '新闻门户网页端内容体量庞大、栏目并发密集，需要在桌面大屏上兼顾头条焦点、快讯流、正直播与时讯 24 小时等多元模块的阅读秩序与品牌权威感。',
+        solution: '对央视新闻 Web 端开展视觉与体验双维度升级复盘，重构多栏栅格结构、导航栏层级、配图比例与文字对比度，实现重点突出且浏览流畅的网页新闻体验。',
+        tools: 'Figma · Photoshop · Illustrator · 响应式栅格 · 视觉规范',
+        metrics: [
+          { val: '新闻门户体验升级', label: '梳理头条、快讯、直播与频道列表层级，减少大屏信息杂乱感' },
+          { val: '权威品牌视觉统一', label: '与移动端央视新闻设计语言协同，保持跨端识别度与阅读舒适度' }
+        ]
+      },
+      b2bdesign: {
+        num: '05',
+        cat: '中后台系统 · 5G 快签后台管理系统',
+        title: 'B端设计',
+        cover: '/assets/project-covers/cover-05.webp',
+        alt: '5G 快签后台管理系统封面图',
+        backdrop: '#e8ecf5',
+        challenge: '5G 快签后台管理系统涵盖企业管理、套餐与订单管理、合同发起统计及渠道增量分析等多维模块，原有页面需提升数据扫描效率与跨模块视觉一致性。',
+        solution: '围绕核心运营任务重构深色侧边导航与浅色工作区对比，统一用户统计卡片、时间区间筛选、饼图/柱状图占比呈现及渠道明细表格规范，强化系统易用性。',
+        tools: 'Figma · Axure · Design System · 信息架构 · B 端数据看板',
+        metrics: [
+          { val: '运营看板清晰化', label: '覆盖平台用户统计、合同发起占比与渠道日增量多维可视化' },
+          { val: '规范化组件沉淀', label: '统一导航、筛选栏、卡片与表格样式，支撑中后台持续迭代' }
+        ]
+      },
+      aigc: {
+        num: '06',
+        cat: 'AIGC 赋能 · 柴犬探险系列视觉创作',
+        title: 'AIGC',
+        cover: '/assets/project-covers/cover-06.webp',
+        alt: 'AIGC 柴犬探险系列四联海报封面图',
+        backdrop: '#0d1220',
+        challenge: '系列化故事海报与 IP 视觉延展往往面临角色形象易漂移、跨场景光影风格不统一以及多张成套交付周期长等难题。',
+        solution: '以“柴犬探险”四联海报（心之所向 / 微光之路 / 对话万物 / 惊奇贮藏所）为实践样本，通过提示词结构化与角色特征锁定保持 IP 统一，并结合光影精修与标题排版完成成套交付。',
+        tools: 'Midjourney · 即梦 · 可灵 · Nano Banana · ChatGPT · Photoshop',
+        metrics: [
+          { val: 'IP 角色与风格统一', label: '在星空、洞窟、森林与木屋四类场景中保持角色造型与质感连贯' },
+          { val: 'AI + 精修工作流', label: '融合生成效率、氛围调色与字体排版，打造可直接落地的成套视觉' }
+        ]
+      }
+    };
+
+    const detailView = document.getElementById('project-detail-view');
+    const detailInner = document.getElementById('detail-inner');
+    const detailBackBtn = document.getElementById('detail-back-btn');
+    const detailTopBtn = document.getElementById('detail-top-btn');
+    const detailProgress = document.getElementById('detail-progress');
+    const detailMetaNum = document.getElementById('detail-meta-num');
+    const detailMetaCat = document.getElementById('detail-meta-cat');
+    const detailTitle = document.getElementById('detail-title');
+    const detailMetrics = document.getElementById('detail-metrics');
+    const detailChallenge = document.getElementById('detail-challenge');
+    const detailSolution = document.getElementById('detail-solution');
+    const detailTools = document.getElementById('detail-tools');
+    const detailGallerySection = document.getElementById('detail-gallery-section');
+    const detailGalleryStack = document.getElementById('detail-gallery-stack');
+    const detailPrevBtn = document.getElementById('detail-prev-btn');
+    const detailPrevTitle = document.getElementById('detail-prev-title');
+    const detailNextBtn = document.getElementById('detail-next-btn');
+    const detailNextTitle = document.getElementById('detail-next-title');
+
+    let projectDetailGalleries = {};
+    try {
+      const manifestEl = document.getElementById('project-detail-manifest');
+      if (manifestEl && manifestEl.textContent) {
+        const parsed = JSON.parse(manifestEl.textContent);
+        if (parsed && typeof parsed === 'object') projectDetailGalleries = parsed;
+      }
+    } catch (e) {
+      projectDetailGalleries = {};
+    }
+
+    const VIDEO_EXT_RE = /\.(mp4|webm|mov)$/i;
+    let galleryVideoObserver = null;
+    let galleryVideos = [];
+
+    function syncSingleGalleryVideo(video) {
+      if (!video || !video.isConnected) return;
+      const isVisible = video.dataset.inView === 'true';
+      if (isVisible && !document.hidden && !prefersReducedMotion && !video.error) {
+        if (video.paused) {
+          const p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } else if (!video.paused) {
+        video.pause();
+      }
+    }
+
+    function clearProjectGallery() {
+      if (galleryVideoObserver) {
+        galleryVideoObserver.disconnect();
+        galleryVideoObserver = null;
+      }
+      galleryVideos.forEach((video) => {
+        if (!video.paused) video.pause();
+      });
+      galleryVideos = [];
+      detailGalleryStack.innerHTML = '';
+      detailGallerySection.hidden = true;
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      galleryVideos.forEach(syncSingleGalleryVideo);
+    });
+
+    function renderProjectGallery(key, projectTitle) {
+      const urls = Array.isArray(projectDetailGalleries[key]) ? projectDetailGalleries[key] : [];
+      clearProjectGallery();
+      if (!urls.length) {
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      const createdVideos = [];
+
+      urls.forEach((src, index) => {
+        const labelIndex = String(index + 1).padStart(2, '0');
+        const cleanPath = src.split('?')[0].split('#')[0];
+        if (VIDEO_EXT_RE.test(cleanPath)) {
+          const video = document.createElement('video');
+          video.className = 'detail-gallery-video';
+          video.src = src;
+          video.muted = true;
+          video.defaultMuted = true;
+          video.loop = true;
+          video.playsInline = true;
+          video.setAttribute('muted', '');
+          video.setAttribute('playsinline', '');
+          video.setAttribute('aria-label', `${projectTitle} 项目展示视频 ${labelIndex}`);
+          video.preload = 'metadata';
+          video.dataset.inView = 'false';
+          video.addEventListener('error', () => {
+            const fallback = document.createElement('div');
+            fallback.className = 'detail-gallery-fallback';
+            fallback.textContent = `${projectTitle} 视频 ${labelIndex} 加载失败`;
+            video.replaceWith(fallback);
+          }, { once: true });
+          createdVideos.push(video);
+          frag.appendChild(video);
+        } else {
+          const img = document.createElement('img');
+          img.className = 'detail-gallery-img';
+          img.src = src;
+          img.alt = `${projectTitle} 项目展示 ${labelIndex}`;
+          img.loading = index === 0 ? 'eager' : 'lazy';
+          img.decoding = 'async';
+          img.referrerPolicy = 'no-referrer';
+          img.addEventListener('error', () => {
+            const fallback = document.createElement('div');
+            fallback.className = 'detail-gallery-fallback';
+            fallback.textContent = `${projectTitle} 图片 ${labelIndex} 加载失败`;
+            img.replaceWith(fallback);
+          }, { once: true });
+          frag.appendChild(img);
+        }
+      });
+
+      detailGalleryStack.appendChild(frag);
+      detailGallerySection.hidden = false;
+
+      if (createdVideos.length) {
+        galleryVideos = createdVideos;
+        if ('IntersectionObserver' in window) {
+          galleryVideoObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              const video = entry.target;
+              video.dataset.inView = entry.isIntersecting ? 'true' : 'false';
+              syncSingleGalleryVideo(video);
+            });
+          }, { threshold: 0.05 });
+          createdVideos.forEach((video) => galleryVideoObserver.observe(video));
+        } else {
+          createdVideos.forEach((video) => {
+            video.dataset.inView = 'true';
+            syncSingleGalleryVideo(video);
+          });
+        }
+      }
+    }
+
+    let activeProjectKey = null;
+    let savedScrollY = 0;
+    let lastFocusedEl = null;
+
+    function getProjectKeyFromHash() {
+      const m = window.location.hash.match(/^#project\/([a-z0-9-]+)$/i);
+      return m && PROJECTS[m[1]] ? m[1] : null;
+    }
+
+    function openProjectDetail(key, { updateHistory = true } = {}) {
+      const data = PROJECTS[key];
+      if (!data) return;
+      const idx = PROJECT_ORDER.indexOf(key);
+      const total = PROJECT_ORDER.length;
+      const prevKey = PROJECT_ORDER[(idx - 1 + total) % total];
+      const nextKey = PROJECT_ORDER[(idx + 1) % total];
+      const prevData = PROJECTS[prevKey];
+      const nextData = PROJECTS[nextKey];
+
+      if (!activeProjectKey) {
+        savedScrollY = window.scrollY || window.pageYOffset;
+        lastFocusedEl = document.activeElement;
+      }
+      activeProjectKey = key;
+
+      detailProgress.innerHTML = `<strong>${data.num}</strong> / ${String(total).padStart(2, '0')}`;
+      detailMetaNum.textContent = data.num;
+      detailMetaCat.textContent = data.cat;
+      detailTitle.textContent = data.title;
+      detailChallenge.textContent = data.challenge;
+      detailSolution.textContent = data.solution;
+      detailTools.textContent = data.tools;
+      detailMetrics.innerHTML = data.metrics.map((m) => `
+        <div class="detail-metric-box">
+          <div class="detail-metric-val">${m.val}</div>
+          <p class="detail-metric-label">${m.label}</p>
+        </div>
+      `).join('');
+
+      renderProjectGallery(key, data.title);
+
+      detailPrevBtn.dataset.navProject = prevKey;
+      detailPrevTitle.innerHTML = `<span class="detail-nav-num">${prevData.num}</span>${prevData.title}`;
+      detailNextBtn.dataset.navProject = nextKey;
+      detailNextTitle.innerHTML = `${nextData.title}<span class="detail-nav-num">${nextData.num}</span>`;
+
+      document.body.classList.add('detail-active');
+      detailView.hidden = false;
+      if (heroVideo && !heroVideo.paused) heroVideo.pause();
+
+      // Restart subtle enter animation when switching between projects
+      if (!prefersReducedMotion) {
+        detailInner.style.animation = 'none';
+        void detailInner.offsetWidth;
+        detailInner.style.animation = '';
+      }
+
+      if (updateHistory) {
+        const targetHash = `#project/${key}`;
+        if (window.location.hash !== targetHash) {
+          history.pushState({ projectKey: key }, '', targetHash);
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      detailBackBtn.focus({ preventScroll: true });
+    }
+
+    function closeProjectDetail({ updateHistory = true } = {}) {
+      if (!activeProjectKey) return;
+      activeProjectKey = null;
+      clearProjectGallery();
+      detailView.hidden = true;
+      document.body.classList.remove('detail-active');
+
+      if (updateHistory && window.location.hash.startsWith('#project/')) {
+        history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+      }
+
+      measureNavMetrics();
+      window.scrollTo({ top: savedScrollY, behavior: 'auto' });
+      updateNavState();
+      syncVideoPlayback();
+
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus({ preventScroll: true });
+      }
+    }
+
+    // Delegated click & keyboard triggers for project cards and copy buttons
+    const editorialRoot = document.querySelector('.editorial');
+    const copyTimers = new WeakMap();
+
+    editorialRoot.addEventListener('click', async (e) => {
+      const projTrigger = e.target.closest('[data-project]');
+      if (projTrigger) {
+        openProjectDetail(projTrigger.getAttribute('data-project'));
+        return;
+      }
+
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        const value = copyBtn.getAttribute('data-copy');
+        if (!value) return;
+        const defaultText = copyBtn.dataset.defaultText || copyBtn.textContent;
+        copyBtn.dataset.defaultText = defaultText;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(value);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = value;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          copyBtn.textContent = '已复制';
+          copyBtn.classList.add('copied');
+          clearTimeout(copyTimers.get(copyBtn));
+          copyTimers.set(copyBtn, setTimeout(() => {
+            copyBtn.textContent = defaultText;
+            copyBtn.classList.remove('copied');
+          }, 1800));
+        } catch (err) {
+          console.warn('Copy failed:', err);
+        }
+      }
+    });
+
+    editorialRoot.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const trigger = e.target.closest('[data-project][role="button"]');
+      if (trigger) {
+        e.preventDefault();
+        openProjectDetail(trigger.getAttribute('data-project'));
+      }
+    });
+
+    detailBackBtn.addEventListener('click', () => closeProjectDetail());
+    detailTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+    [detailPrevBtn, detailNextBtn].forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetKey = btn.dataset.navProject;
+        if (targetKey) openProjectDetail(targetKey);
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeProjectKey) closeProjectDetail();
+    });
+
+    function syncDetailFromHash() {
+      const hashKey = getProjectKeyFromHash();
+      if (hashKey) {
+        if (hashKey !== activeProjectKey) {
+          openProjectDetail(hashKey, { updateHistory: false });
+        }
+      } else if (activeProjectKey) {
+        closeProjectDetail({ updateHistory: false });
+      }
+    }
+    window.addEventListener('popstate', syncDetailFromHash);
+    window.addEventListener('hashchange', syncDetailFromHash);
+
+    // Zero-reflow cached geometry for sticky adaptive navigation + active section tracking
+    const mainNav = document.getElementById('main-nav');
+    const navAnchors = Array.from(document.querySelectorAll('#main-nav .nav-links a'));
+    const trackedSections = ['about', 'skills', 'projects', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    const navMetrics = {
+      heroThreshold: 120,
+      maxScrollBottom: 0,
+      navHeight: 64,
+      sections: []
+    };
+
+    let lastNavScrolled = null;
+    let lastNavLight = null;
+    let lastActiveHref = null;
+    let navTicking = false;
+    let measureRaf = 0;
+
+    function measureNavMetrics() {
+      if (activeProjectKey) return;
+      navMetrics.heroThreshold = Math.max(120, hero.offsetHeight - 96);
+      navMetrics.maxScrollBottom = document.documentElement.scrollHeight - window.innerHeight - 24;
+      navMetrics.navHeight = mainNav.offsetHeight;
+      navMetrics.sections = trackedSections.map((sec) => ({
+        href: `#${sec.id}`,
+        top: sec.offsetTop,
+        isDark: sec.classList.contains('ed-section--dark')
+      }));
+    }
+
+    function updateNavState() {
+      navTicking = false;
+      if (activeProjectKey) return;
+      const scrollY = window.scrollY || window.pageYOffset;
+      const isScrolled = scrollY > 2;
+
+      if (lastNavScrolled !== isScrolled) {
+        mainNav.classList.toggle('nav--scrolled', isScrolled);
+        lastNavScrolled = isScrolled;
+      }
+
+      if (!isScrolled || scrollY < navMetrics.heroThreshold) {
+        if (lastNavLight !== false) {
+          mainNav.classList.remove('nav--light');
+          lastNavLight = false;
+        }
+        if (lastActiveHref !== '') {
+          navAnchors.forEach((a) => a.classList.remove('active'));
+          lastActiveHref = '';
+        }
+        return;
+      }
+
+      let activeSec = navMetrics.sections[0];
+      if (scrollY >= navMetrics.maxScrollBottom) {
+        activeSec = navMetrics.sections[navMetrics.sections.length - 1];
+      } else {
+        const probeY = scrollY + navMetrics.navHeight + 48;
+        for (const sec of navMetrics.sections) {
+          if (sec.top <= probeY) activeSec = sec;
+        }
+      }
+
+      const isLight = Boolean(activeSec && !activeSec.isDark);
+      if (lastNavLight !== isLight) {
+        mainNav.classList.toggle('nav--light', isLight);
+        lastNavLight = isLight;
+      }
+
+      const activeHref = activeSec ? activeSec.href : '';
+      if (lastActiveHref !== activeHref) {
+        navAnchors.forEach((a) => {
+          a.classList.toggle('active', a.getAttribute('href') === activeHref);
+        });
+        lastActiveHref = activeHref;
+      }
+    }
+
+    function onNavScroll() {
+      if (!navTicking) {
+        navTicking = true;
+        requestAnimationFrame(updateNavState);
+      }
+    }
+
+    function scheduleNavMeasure() {
+      if (measureRaf) return;
+      measureRaf = requestAnimationFrame(() => {
+        measureRaf = 0;
+        measureNavMetrics();
+        updateNavState();
+      });
+    }
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(scheduleNavMeasure).observe(document.body);
+    }
+    window.addEventListener('scroll', onNavScroll, { passive: true });
+    window.addEventListener('resize', scheduleNavMeasure, { passive: true });
+    measureNavMetrics();
+    updateNavState();
+    // Open direct project detail view when loaded with #project/<key>
+    syncDetailFromHash();
+  </script>
+</body>
+</html>

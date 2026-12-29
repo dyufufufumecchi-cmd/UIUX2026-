@@ -1,0 +1,6 @@
+{
+  "name": "Design World — Explore New Ideas",
+  "description": "A full-screen Design World landing hero featuring a rotatable 3D glass cuboid with chromatic dispersion refracting a dynamic background headline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
